@@ -1,0 +1,14 @@
+# 原包解包中间产物（几十 MB，用 tools/wxapkg.js 随时可重新生成）
+extract/
+decoded/
+
+# 依赖与日志
+node_modules/
+*.log
+npm-debug.log*
+
+# 本地临时
+.DS_Store
+Thumbs.db
+*.tmp
+shots/

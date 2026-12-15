@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+<title>豆豆下班了 · 拼豆收纳</title>
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+<div id="app">
+  <div id="frame">
+    <canvas id="stage"></canvas>
+
+    <div id="hud">
+      <div class="hud-left">
+        <span class="lv">第 <b id="lvNum">1</b> 天</span>
+        <span class="prog">已回家 <b id="progNum">0%</b></span>
+        <span id="sceneTag" class="tag">桌面 · 摆在桌上</span>
+      </div>
+      <div class="hud-right">
+        <span id="boxNum">盒 0/0 色</span>
+        <span id="slotNum">站台 0/5</span>
+        <span id="waitNum">剩 0 颗</span>
+      </div>
+    </div>
+
+    <div id="toolbar">
+      <button data-act="speedPanel" id="btnSpeed">↑ 手速 Lv0</button>
+      <button data-act="refresh" class="ad">换班车</button>
+      <button data-act="restart">重来</button>
+      <button data-act="levels">作品</button>
+      <button data-act="book">作品册</button>
+      <button data-act="shop">小店</button>
+    </div>
+
+    <div id="toast"></div>
+
+    <div class="panel" id="panelLevels">
+      <div class="panel-head"><span>挑一件作品（<b id="lvTotal">0</b>）</span><button class="close" data-close="panelLevels">×</button></div>
+      <div class="lv-grid" id="lvGrid"></div>
+    </div>
+
+    <div class="panel" id="panelBook">
+      <div class="panel-head"><span>作品册 · 已入册 <b id="bookDone">0</b>/<b id="bookTotal">0</b></span><button class="close" data-close="panelBook">×</button></div>
+      <div class="book-grid" id="bookGrid"></div>
+    </div>
+
+    <div class="panel" id="panelPattern">
+      <div class="panel-head"><span id="patTitle">图纸</span><button class="close" data-close="panelPattern">×</button></div>
+      <div class="pat-body">
+        <div class="pat-canvas-wrap"><canvas id="patCanvas"></canvas></div>
+        <p id="patMeta"></p>
+        <div class="pat-list" id="patList"></div>
+        <div class="pat-btns">
+          <button data-act="savePattern">保存图纸</button>
+          <button data-act="patBom">备料清单</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="panel" id="panelBom">
+      <div class="panel-head"><span>备料清单</span><button class="close" data-close="panelBom">×</button></div>
+      <div class="bom-body">
+        <p id="bomHead"></p>
+        <div id="bomList"></div>
+        <div class="pat-btns">
+          <button data-act="copyBom">复制清单</button>
+          <button data-act="closeBom">好</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="panel" id="panelSpeed">
+      <div class="panel-head"><span>手速升级</span><button class="close" data-close="panelSpeed">×</button></div>
+      <div class="spd-body">
+        <div class="spd-row"><span>等级</span><b id="spdLv">Lv0</b></div>
+        <div class="spd-row"><span>当前手速</span><b><span id="spdNow">10</span> 点</b></div>
+        <div class="spd-row"><span>每升一级</span><b>+1 点</b></div>
+        <div class="spd-bar"><i id="spdBar"></i></div>
+        <p class="spd-tip" id="spdTip">手速越快，豆豆上车越利索。</p>
+        <button class="ad" data-act="speedUp" id="btnSpeedUp">▶ 看广告 · 升一级</button>
+        <p class="spd-sub">升级永久有效，下一天照样算数。</p>
+      </div>
+    </div>
+
+    <div class="panel" id="panelShop">
+      <div class="panel-head"><span>小店 · 桌面皮肤</span><button class="close" data-close="panelShop">×</button></div>
+      <div class="shop-grid" id="shopGrid"></div>
+      <div class="shop-foot">
+        <button data-act="palette">Mard 291 色卡</button>
+      </div>
+    </div>
+
+    <div class="panel" id="panelPalette">
+      <div class="panel-head"><span>Mard 291 豆色卡（<b id="palTotal">0</b>）</span><button class="close" data-close="panelPalette">×</button></div>
+      <div class="pal-grid" id="palGrid"></div>
+    </div>
+
+    <div class="panel bottom" id="panelEnd">
+      <div class="panel-head"><span id="endTitle">全员到家</span></div>
+      <div class="end-body">
+        <canvas id="endCanvas"></canvas>
+        <p id="endDesc"></p>
+        <div class="end-btns">
+          <button data-act="next">下一天</button>
+          <button data-act="restart">再来一次</button>
+        </div>
+        <div class="end-btns">
+          <button data-act="revive" id="btnRevive" class="ad">看广告 · 加两块站台</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<script src="game.js"></script>
+</body>
+</html>

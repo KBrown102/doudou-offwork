@@ -1,0 +1,1575 @@
+[
+ {
+  "day": 13,
+  "before": {
+   "colors": 5,
+   "beads": 628
+  },
+  "after": {
+   "colors": 5,
+   "beads": 628
+  }
+ },
+ {
+  "day": 14,
+  "before": {
+   "colors": 7,
+   "beads": 1976
+  },
+  "after": {
+   "colors": 7,
+   "beads": 1976
+  }
+ },
+ {
+  "day": 15,
+  "before": {
+   "colors": 8,
+   "beads": 1976
+  },
+  "after": {
+   "colors": 8,
+   "beads": 1976
+  }
+ },
+ {
+  "day": 16,
+  "before": {
+   "colors": 12,
+   "beads": 1976
+  },
+  "after": {
+   "colors": 11,
+   "beads": 1976
+  }
+ },
+ {
+  "day": 17,
+  "before": {
+   "colors": 11,
+   "beads": 1976
+  },
+  "after": {
+   "colors": 11,
+   "beads": 1976
+  }
+ },
+ {
+  "day": 18,
+  "before": {
+   "colors": 12,
+   "beads": 1976
+  },
+  "after": {
+   "colors": 9,
+   "beads": 1976
+  }
+ },
+ {
+  "day": 19,
+  "before": {
+   "colors": 11,
+   "beads": 1976
+  },
+  "after": {
+   "colors": 10,
+   "beads": 1976
+  }
+ },
+ {
+  "day": 20,
+  "before": {
+   "colors": 11,
+   "beads": 1071
+  },
+  "after": {
+   "colors": 10,
+   "beads": 1071
+  }
+ },
+ {
+  "day": 21,
+  "before": {
+   "colors": 10,
+   "beads": 1976
+  },
+  "after": {
+   "colors": 10,
+   "beads": 1976
+  }
+ },
+ {
+  "day": 22,
+  "before": {
+   "colors": 6,
+   "beads": 1976
+  },
+  "after": {
+   "colors": 6,
+   "beads": 1976
+  }
+ },
+ {
+  "day": 23,
+  "before": {
+   "colors": 12,
+   "beads": 1976
+  },
+  "after": {
+   "colors": 11,
+   "beads": 1976
+  }
+ },
+ {
+  "day": 24,
+  "before": {
+   "colors": 6,
+   "beads": 1976
+  },
+  "after": {
+   "colors": 6,
+   "beads": 1976
+  }
+ },
+ {
+  "day": 25,
+  "before": {
+   "colors": 10,
+   "beads": 1976
+  },
+  "after": {
+   "colors": 10,
+   "beads": 1976
+  }
+ },
+ {
+  "day": 26,
+  "before": {
+   "colors": 8,
+   "beads": 1976
+  },
+  "after": {
+   "colors": 7,
+   "beads": 1976
+  }
+ },
+ {
+  "day": 27,
+  "before": {
+   "colors": 8,
+   "beads": 1976
+  },
+  "after": {
+   "colors": 8,
+   "beads": 1976
+  }
+ },
+ {
+  "day": 28,
+  "before": {
+   "colors": 13,
+   "beads": 1976
+  },
+  "after": {
+   "colors": 12,
+   "beads": 1976
+  }
+ },
+ {
+  "day": 29,
+  "before": {
+   "colors": 10,
+   "beads": 1976
+  },
+  "after": {
+   "colors": 9,
+   "beads": 1976
+  }
+ },
+ {
+  "day": 30,
+  "before": {
+   "colors": 9,
+   "beads": 1976
+  },
+  "after": {
+   "colors": 9,
+   "beads": 1976
+  }
+ },
+ {
+  "day": 31,
+  "before": {
+   "colors": 11,
+   "beads": 1976
+  },
+  "after": {
+   "colors": 9,
+   "beads": 1976
+  }
+ },
+ {
+  "day": 32,
+  "before": {
+   "colors": 12,
+   "beads": 1976
+  },
+  "after": {
+   "colors": 9,
+   "beads": 1976
+  }
+ },
+ {
+  "day": 33,
+  "before": {
+   "colors": 14,
+   "beads": 1976
+  },
+  "after": {
+   "colors": 8,
+   "beads": 1976
+  }
+ },
+ {
+  "day": 34,
+  "before": {
+   "colors": 27,
+   "beads": 1976
+  },
+  "after": {
+   "colors": 13,
+   "beads": 1976
+  }
+ },
+ {
+  "day": 35,
+  "before": {
+   "colors": 17,
+   "beads": 1976
+  },
+  "after": {
+   "colors": 10,
+   "beads": 1976
+  }
+ },
+ {
+  "day": 36,
+  "before": {
+   "colors": 10,
+   "beads": 1976
+  },
+  "after": {
+   "colors": 10,
+   "beads": 1976
+  }
+ },
+ {
+  "day": 37,
+  "before": {
+   "colors": 6,
+   "beads": 1976
+  },
+  "after": {
+   "colors": 6,
+   "beads": 1976
+  }
+ },
+ {
+  "day": 38,
+  "before": {
+   "colors": 14,
+   "beads": 1976
+  },
+  "after": {
+   "colors": 12,
+   "beads": 1976
+  }
+ },
+ {
+  "day": 39,
+  "before": {
+   "colors": 17,
+   "beads": 1976
+  },
+  "after": {
+   "colors": 7,
+   "beads": 1976
+  }
+ },
+ {
+  "day": 40,
+  "before": {
+   "colors": 13,
+   "beads": 1976
+  },
+  "after": {
+   "colors": 9,
+   "beads": 1976
+  }
+ },
+ {
+  "day": 41,
+  "before": {
+   "colors": 10,
+   "beads": 1976
+  },
+  "after": {
+   "colors": 10,
+   "beads": 1976
+  }
+ },
+ {
+  "day": 42,
+  "before": {
+   "colors": 10,
+   "beads": 1976
+  },
+  "after": {
+   "colors": 10,
+   "beads": 1976
+  }
+ },
+ {
+  "day": 43,
+  "before": {
+   "colors": 10,
+   "beads": 1976
+  },
+  "after": {
+   "colors": 10,
+   "beads": 1976
+  }
+ },
+ {
+  "day": 44,
+  "before": {
+   "colors": 17,
+   "beads": 2000
+  },
+  "after": {
+   "colors": 12,
+   "beads": 2000
+  }
+ },
+ {
+  "day": 45,
+  "before": {
+   "colors": 16,
+   "beads": 1976
+  },
+  "after": {
+   "colors": 12,
+   "beads": 1976
+  }
+ },
+ {
+  "day": 46,
+  "before": {
+   "colors": 12,
+   "beads": 1976
+  },
+  "after": {
+   "colors": 10,
+   "beads": 1976
+  }
+ },
+ {
+  "day": 47,
+  "before": {
+   "colors": 13,
+   "beads": 1976
+  },
+  "after": {
+   "colors": 12,
+   "beads": 1976
+  }
+ },
+ {
+  "day": 48,
+  "before": {
+   "colors": 14,
+   "beads": 1976
+  },
+  "after": {
+   "colors": 13,
+   "beads": 1976
+  }
+ },
+ {
+  "day": 49,
+  "before": {
+   "colors": 12,
+   "beads": 1976
+  },
+  "after": {
+   "colors": 11,
+   "beads": 1976
+  }
+ },
+ {
+  "day": 50,
+  "before": {
+   "colors": 16,
+   "beads": 1976
+  },
+  "after": {
+   "colors": 13,
+   "beads": 1976
+  }
+ },
+ {
+  "day": 51,
+  "before": {
+   "colors": 11,
+   "beads": 1976
+  },
+  "after": {
+   "colors": 11,
+   "beads": 1976
+  }
+ },
+ {
+  "day": 52,
+  "before": {
+   "colors": 13,
+   "beads": 1976
+  },
+  "after": {
+   "colors": 11,
+   "beads": 1976
+  }
+ },
+ {
+  "day": 53,
+  "before": {
+   "colors": 16,
+   "beads": 1976
+  },
+  "after": {
+   "colors": 11,
+   "beads": 1976
+  }
+ },
+ {
+  "day": 54,
+  "before": {
+   "colors": 16,
+   "beads": 1976
+  },
+  "after": {
+   "colors": 14,
+   "beads": 1976
+  }
+ },
+ {
+  "day": 55,
+  "before": {
+   "colors": 16,
+   "beads": 2109
+  },
+  "after": {
+   "colors": 12,
+   "beads": 2109
+  }
+ },
+ {
+  "day": 56,
+  "before": {
+   "colors": 13,
+   "beads": 1976
+  },
+  "after": {
+   "colors": 12,
+   "beads": 1976
+  }
+ },
+ {
+  "day": 57,
+  "before": {
+   "colors": 13,
+   "beads": 1976
+  },
+  "after": {
+   "colors": 12,
+   "beads": 1976
+  }
+ },
+ {
+  "day": 58,
+  "before": {
+   "colors": 11,
+   "beads": 1976
+  },
+  "after": {
+   "colors": 11,
+   "beads": 1976
+  }
+ },
+ {
+  "day": 59,
+  "before": {
+   "colors": 12,
+   "beads": 1976
+  },
+  "after": {
+   "colors": 11,
+   "beads": 1976
+  }
+ },
+ {
+  "day": 60,
+  "before": {
+   "colors": 13,
+   "beads": 1976
+  },
+  "after": {
+   "colors": 12,
+   "beads": 1976
+  }
+ },
+ {
+  "day": 61,
+  "before": {
+   "colors": 13,
+   "beads": 1976
+  },
+  "after": {
+   "colors": 12,
+   "beads": 1976
+  }
+ },
+ {
+  "day": 62,
+  "before": {
+   "colors": 12,
+   "beads": 1976
+  },
+  "after": {
+   "colors": 12,
+   "beads": 1976
+  }
+ },
+ {
+  "day": 63,
+  "before": {
+   "colors": 19,
+   "beads": 1632
+  },
+  "after": {
+   "colors": 16,
+   "beads": 1632
+  }
+ },
+ {
+  "day": 64,
+  "before": {
+   "colors": 12,
+   "beads": 1976
+  },
+  "after": {
+   "colors": 12,
+   "beads": 1976
+  }
+ },
+ {
+  "day": 65,
+  "before": {
+   "colors": 14,
+   "beads": 2200
+  },
+  "after": {
+   "colors": 14,
+   "beads": 2200
+  }
+ },
+ {
+  "day": 66,
+  "before": {
+   "colors": 12,
+   "beads": 1976
+  },
+  "after": {
+   "colors": 9,
+   "beads": 1976
+  }
+ },
+ {
+  "day": 67,
+  "before": {
+   "colors": 13,
+   "beads": 1976
+  },
+  "after": {
+   "colors": 12,
+   "beads": 1976
+  }
+ },
+ {
+  "day": 68,
+  "before": {
+   "colors": 11,
+   "beads": 1976
+  },
+  "after": {
+   "colors": 11,
+   "beads": 1976
+  }
+ },
+ {
+  "day": 69,
+  "before": {
+   "colors": 19,
+   "beads": 2320
+  },
+  "after": {
+   "colors": 13,
+   "beads": 2320
+  }
+ },
+ {
+  "day": 70,
+  "before": {
+   "colors": 15,
+   "beads": 1976
+  },
+  "after": {
+   "colors": 13,
+   "beads": 1976
+  }
+ },
+ {
+  "day": 71,
+  "before": {
+   "colors": 15,
+   "beads": 1976
+  },
+  "after": {
+   "colors": 12,
+   "beads": 1976
+  }
+ },
+ {
+  "day": 72,
+  "before": {
+   "colors": 15,
+   "beads": 1976
+  },
+  "after": {
+   "colors": 10,
+   "beads": 1976
+  }
+ },
+ {
+  "day": 73,
+  "before": {
+   "colors": 21,
+   "beads": 2000
+  },
+  "after": {
+   "colors": 15,
+   "beads": 2000
+  }
+ },
+ {
+  "day": 74,
+  "before": {
+   "colors": 12,
+   "beads": 1976
+  },
+  "after": {
+   "colors": 12,
+   "beads": 1976
+  }
+ },
+ {
+  "day": 75,
+  "before": {
+   "colors": 14,
+   "beads": 1976
+  },
+  "after": {
+   "colors": 14,
+   "beads": 1976
+  }
+ },
+ {
+  "day": 76,
+  "before": {
+   "colors": 13,
+   "beads": 1976
+  },
+  "after": {
+   "colors": 12,
+   "beads": 1976
+  }
+ },
+ {
+  "day": 77,
+  "before": {
+   "colors": 14,
+   "beads": 1710
+  },
+  "after": {
+   "colors": 13,
+   "beads": 1710
+  }
+ },
+ {
+  "day": 78,
+  "before": {
+   "colors": 12,
+   "beads": 1976
+  },
+  "after": {
+   "colors": 12,
+   "beads": 1976
+  }
+ },
+ {
+  "day": 79,
+  "before": {
+   "colors": 12,
+   "beads": 1976
+  },
+  "after": {
+   "colors": 10,
+   "beads": 1976
+  }
+ },
+ {
+  "day": 80,
+  "before": {
+   "colors": 13,
+   "beads": 1976
+  },
+  "after": {
+   "colors": 13,
+   "beads": 1976
+  }
+ },
+ {
+  "day": 81,
+  "before": {
+   "colors": 10,
+   "beads": 1976
+  },
+  "after": {
+   "colors": 10,
+   "beads": 1976
+  }
+ },
+ {
+  "day": 82,
+  "before": {
+   "colors": 13,
+   "beads": 1976
+  },
+  "after": {
+   "colors": 13,
+   "beads": 1976
+  }
+ },
+ {
+  "day": 83,
+  "before": {
+   "colors": 13,
+   "beads": 1976
+  },
+  "after": {
+   "colors": 13,
+   "beads": 1976
+  }
+ },
+ {
+  "day": 84,
+  "before": {
+   "colors": 12,
+   "beads": 1976
+  },
+  "after": {
+   "colors": 12,
+   "beads": 1976
+  }
+ },
+ {
+  "day": 85,
+  "before": {
+   "colors": 14,
+   "beads": 1976
+  },
+  "after": {
+   "colors": 14,
+   "beads": 1976
+  }
+ },
+ {
+  "day": 86,
+  "before": {
+   "colors": 18,
+   "beads": 1656
+  },
+  "after": {
+   "colors": 16,
+   "beads": 1656
+  }
+ },
+ {
+  "day": 87,
+  "before": {
+   "colors": 16,
+   "beads": 1976
+  },
+  "after": {
+   "colors": 10,
+   "beads": 1976
+  }
+ },
+ {
+  "day": 88,
+  "before": {
+   "colors": 12,
+   "beads": 1976
+  },
+  "after": {
+   "colors": 12,
+   "beads": 1976
+  }
+ },
+ {
+  "day": 89,
+  "before": {
+   "colors": 20,
+   "beads": 1900
+  },
+  "after": {
+   "colors": 15,
+   "beads": 1900
+  }
+ },
+ {
+  "day": 90,
+  "before": {
+   "colors": 18,
+   "beads": 1976
+  },
+  "after": {
+   "colors": 12,
+   "beads": 1976
+  }
+ },
+ {
+  "day": 91,
+  "before": {
+   "colors": 14,
+   "beads": 1976
+  },
+  "after": {
+   "colors": 12,
+   "beads": 1976
+  }
+ },
+ {
+  "day": 92,
+  "before": {
+   "colors": 16,
+   "beads": 1976
+  },
+  "after": {
+   "colors": 14,
+   "beads": 1976
+  }
+ },
+ {
+  "day": 93,
+  "before": {
+   "colors": 12,
+   "beads": 1976
+  },
+  "after": {
+   "colors": 8,
+   "beads": 1976
+  }
+ },
+ {
+  "day": 94,
+  "before": {
+   "colors": 16,
+   "beads": 2500
+  },
+  "after": {
+   "colors": 12,
+   "beads": 2500
+  }
+ },
+ {
+  "day": 95,
+  "before": {
+   "colors": 17,
+   "beads": 1976
+  },
+  "after": {
+   "colors": 14,
+   "beads": 1976
+  }
+ },
+ {
+  "day": 96,
+  "before": {
+   "colors": 15,
+   "beads": 1976
+  },
+  "after": {
+   "colors": 14,
+   "beads": 1976
+  }
+ },
+ {
+  "day": 97,
+  "before": {
+   "colors": 19,
+   "beads": 1976
+  },
+  "after": {
+   "colors": 15,
+   "beads": 1976
+  }
+ },
+ {
+  "day": 98,
+  "before": {
+   "colors": 20,
+   "beads": 1976
+  },
+  "after": {
+   "colors": 18,
+   "beads": 1976
+  }
+ },
+ {
+  "day": 99,
+  "before": {
+   "colors": 17,
+   "beads": 1976
+  },
+  "after": {
+   "colors": 16,
+   "beads": 1976
+  }
+ },
+ {
+  "day": 100,
+  "before": {
+   "colors": 11,
+   "beads": 2498
+  },
+  "after": {
+   "colors": 11,
+   "beads": 2498
+  }
+ },
+ {
+  "day": 101,
+  "before": {
+   "colors": 23,
+   "beads": 2500
+  },
+  "after": {
+   "colors": 18,
+   "beads": 2500
+  }
+ },
+ {
+  "day": 102,
+  "before": {
+   "colors": 12,
+   "beads": 1976
+  },
+  "after": {
+   "colors": 10,
+   "beads": 1976
+  }
+ },
+ {
+  "day": 103,
+  "before": {
+   "colors": 12,
+   "beads": 1976
+  },
+  "after": {
+   "colors": 12,
+   "beads": 1976
+  }
+ },
+ {
+  "day": 104,
+  "before": {
+   "colors": 21,
+   "beads": 1840
+  },
+  "after": {
+   "colors": 16,
+   "beads": 1840
+  }
+ },
+ {
+  "day": 105,
+  "before": {
+   "colors": 22,
+   "beads": 2000
+  },
+  "after": {
+   "colors": 15,
+   "beads": 2000
+  }
+ },
+ {
+  "day": 106,
+  "before": {
+   "colors": 17,
+   "beads": 2000
+  },
+  "after": {
+   "colors": 14,
+   "beads": 2000
+  }
+ },
+ {
+  "day": 107,
+  "before": {
+   "colors": 18,
+   "beads": 1900
+  },
+  "after": {
+   "colors": 16,
+   "beads": 1900
+  }
+ },
+ {
+  "day": 108,
+  "before": {
+   "colors": 19,
+   "beads": 1976
+  },
+  "after": {
+   "colors": 16,
+   "beads": 1976
+  }
+ },
+ {
+  "day": 109,
+  "before": {
+   "colors": 17,
+   "beads": 1887
+  },
+  "after": {
+   "colors": 16,
+   "beads": 1887
+  }
+ },
+ {
+  "day": 110,
+  "before": {
+   "colors": 11,
+   "beads": 1976
+  },
+  "after": {
+   "colors": 11,
+   "beads": 1976
+  }
+ },
+ {
+  "day": 111,
+  "before": {
+   "colors": 13,
+   "beads": 1900
+  },
+  "after": {
+   "colors": 13,
+   "beads": 1900
+  }
+ },
+ {
+  "day": 112,
+  "before": {
+   "colors": 17,
+   "beads": 1976
+  },
+  "after": {
+   "colors": 12,
+   "beads": 1976
+  }
+ },
+ {
+  "day": 113,
+  "before": {
+   "colors": 11,
+   "beads": 1978
+  },
+  "after": {
+   "colors": 10,
+   "beads": 1978
+  }
+ },
+ {
+  "day": 114,
+  "before": {
+   "colors": 14,
+   "beads": 1976
+  },
+  "after": {
+   "colors": 13,
+   "beads": 1976
+  }
+ },
+ {
+  "day": 115,
+  "before": {
+   "colors": 13,
+   "beads": 2500
+  },
+  "after": {
+   "colors": 13,
+   "beads": 2500
+  }
+ },
+ {
+  "day": 116,
+  "before": {
+   "colors": 16,
+   "beads": 1887
+  },
+  "after": {
+   "colors": 14,
+   "beads": 1887
+  }
+ },
+ {
+  "day": 117,
+  "before": {
+   "colors": 23,
+   "beads": 1920
+  },
+  "after": {
+   "colors": 17,
+   "beads": 1920
+  }
+ },
+ {
+  "day": 118,
+  "before": {
+   "colors": 16,
+   "beads": 2750
+  },
+  "after": {
+   "colors": 14,
+   "beads": 2750
+  }
+ },
+ {
+  "day": 119,
+  "before": {
+   "colors": 16,
+   "beads": 2208
+  },
+  "after": {
+   "colors": 10,
+   "beads": 2208
+  }
+ },
+ {
+  "day": 120,
+  "before": {
+   "colors": 18,
+   "beads": 2401
+  },
+  "after": {
+   "colors": 13,
+   "beads": 2401
+  }
+ },
+ {
+  "day": 121,
+  "before": {
+   "colors": 15,
+   "beads": 1760
+  },
+  "after": {
+   "colors": 14,
+   "beads": 1760
+  }
+ },
+ {
+  "day": 122,
+  "before": {
+   "colors": 24,
+   "beads": 1976
+  },
+  "after": {
+   "colors": 16,
+   "beads": 1976
+  }
+ },
+ {
+  "day": 123,
+  "before": {
+   "colors": 12,
+   "beads": 1976
+  },
+  "after": {
+   "colors": 12,
+   "beads": 1976
+  }
+ },
+ {
+  "day": 124,
+  "before": {
+   "colors": 15,
+   "beads": 1900
+  },
+  "after": {
+   "colors": 13,
+   "beads": 1900
+  }
+ },
+ {
+  "day": 125,
+  "before": {
+   "colors": 15,
+   "beads": 1900
+  },
+  "after": {
+   "colors": 14,
+   "beads": 1900
+  }
+ },
+ {
+  "day": 126,
+  "before": {
+   "colors": 12,
+   "beads": 1900
+  },
+  "after": {
+   "colors": 11,
+   "beads": 1900
+  }
+ },
+ {
+  "day": 127,
+  "before": {
+   "colors": 17,
+   "beads": 1900
+  },
+  "after": {
+   "colors": 16,
+   "beads": 1900
+  }
+ },
+ {
+  "day": 128,
+  "before": {
+   "colors": 17,
+   "beads": 1900
+  },
+  "after": {
+   "colors": 16,
+   "beads": 1900
+  }
+ },
+ {
+  "day": 129,
+  "before": {
+   "colors": 14,
+   "beads": 2000
+  },
+  "after": {
+   "colors": 14,
+   "beads": 2000
+  }
+ },
+ {
+  "day": 130,
+  "before": {
+   "colors": 15,
+   "beads": 2346
+  },
+  "after": {
+   "colors": 14,
+   "beads": 2346
+  }
+ },
+ {
+  "day": 131,
+  "before": {
+   "colors": 21,
+   "beads": 1960
+  },
+  "after": {
+   "colors": 17,
+   "beads": 1960
+  }
+ },
+ {
+  "day": 132,
+  "before": {
+   "colors": 15,
+   "beads": 1976
+  },
+  "after": {
+   "colors": 15,
+   "beads": 1976
+  }
+ },
+ {
+  "day": 133,
+  "before": {
+   "colors": 11,
+   "beads": 1440
+  },
+  "after": {
+   "colors": 9,
+   "beads": 1440
+  }
+ },
+ {
+  "day": 134,
+  "before": {
+   "colors": 18,
+   "beads": 1976
+  },
+  "after": {
+   "colors": 15,
+   "beads": 1976
+  }
+ },
+ {
+  "day": 135,
+  "before": {
+   "colors": 21,
+   "beads": 1976
+  },
+  "after": {
+   "colors": 17,
+   "beads": 1976
+  }
+ },
+ {
+  "day": 136,
+  "before": {
+   "colors": 12,
+   "beads": 1681
+  },
+  "after": {
+   "colors": 10,
+   "beads": 1681
+  }
+ },
+ {
+  "day": 137,
+  "before": {
+   "colors": 10,
+   "beads": 1716
+  },
+  "after": {
+   "colors": 10,
+   "beads": 1716
+  }
+ },
+ {
+  "day": 138,
+  "before": {
+   "colors": 14,
+   "beads": 1976
+  },
+  "after": {
+   "colors": 13,
+   "beads": 1976
+  }
+ },
+ {
+  "day": 139,
+  "before": {
+   "colors": 15,
+   "beads": 1976
+  },
+  "after": {
+   "colors": 14,
+   "beads": 1976
+  }
+ },
+ {
+  "day": 140,
+  "before": {
+   "colors": 11,
+   "beads": 1976
+  },
+  "after": {
+   "colors": 10,
+   "beads": 1976
+  }
+ },
+ {
+  "day": 141,
+  "before": {
+   "colors": 8,
+   "beads": 1976
+  },
+  "after": {
+   "colors": 7,
+   "beads": 1976
+  }
+ },
+ {
+  "day": 142,
+  "before": {
+   "colors": 8,
+   "beads": 1976
+  },
+  "after": {
+   "colors": 8,
+   "beads": 1976
+  }
+ },
+ {
+  "day": 143,
+  "before": {
+   "colors": 6,
+   "beads": 1976
+  },
+  "after": {
+   "colors": 6,
+   "beads": 1976
+  }
+ },
+ {
+  "day": 144,
+  "before": {
+   "colors": 10,
+   "beads": 1976
+  },
+  "after": {
+   "colors": 10,
+   "beads": 1976
+  }
+ },
+ {
+  "day": 145,
+  "before": {
+   "colors": 8,
+   "beads": 1976
+  },
+  "after": {
+   "colors": 8,
+   "beads": 1976
+  }
+ },
+ {
+  "day": 146,
+  "before": {
+   "colors": 9,
+   "beads": 1976
+  },
+  "after": {
+   "colors": 9,
+   "beads": 1976
+  }
+ },
+ {
+  "day": 147,
+  "before": {
+   "colors": 18,
+   "beads": 1976
+  },
+  "after": {
+   "colors": 10,
+   "beads": 1976
+  }
+ },
+ {
+  "day": 148,
+  "before": {
+   "colors": 11,
+   "beads": 1976
+  },
+  "after": {
+   "colors": 11,
+   "beads": 1976
+  }
+ },
+ {
+  "day": 149,
+  "before": {
+   "colors": 11,
+   "beads": 1976
+  },
+  "after": {
+   "colors": 9,
+   "beads": 1976
+  }
+ },
+ {
+  "day": 150,
+  "before": {
+   "colors": 9,
+   "beads": 1976
+  },
+  "after": {
+   "colors": 9,
+   "beads": 1976
+  }
+ },
+ {
+  "day": 151,
+  "before": {
+   "colors": 9,
+   "beads": 1976
+  },
+  "after": {
+   "colors": 9,
+   "beads": 1976
+  }
+ },
+ {
+  "day": 152,
+  "before": {
+   "colors": 8,
+   "beads": 1976
+  },
+  "after": {
+   "colors": 8,
+   "beads": 1976
+  }
+ },
+ {
+  "day": 153,
+  "before": {
+   "colors": 6,
+   "beads": 1976
+  },
+  "after": {
+   "colors": 6,
+   "beads": 1976
+  }
+ },
+ {
+  "day": 154,
+  "before": {
+   "colors": 9,
+   "beads": 1976
+  },
+  "after": {
+   "colors": 9,
+   "beads": 1976
+  }
+ },
+ {
+  "day": 155,
+  "before": {
+   "colors": 10,
+   "beads": 1976
+  },
+  "after": {
+   "colors": 10,
+   "beads": 1976
+  }
+ }
+]
