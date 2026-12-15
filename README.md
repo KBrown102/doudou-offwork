@@ -4,6 +4,8 @@
 
 **在线试玩** → https://kbrown102.github.io/doudou-offwork/
 
+![豆豆下班了 · 风格概念图](assets/cover.jpg)
+
 ---
 
 ## 故事
@@ -29,6 +31,8 @@
 5. 拆空 → 作品入册 → 盒盖合上。
 
 **没有倒计时。** 压力全来自"站台不够站"加"想要的色被压在最里面"。
+
+![第 88 天 · 1976 颗 12 色](assets/shot.png)
 
 ---
 
@@ -78,8 +82,8 @@
 
 这个项目是从《挪了个啥》反解出来研究、再换题材重做的。
 
-- **原作派生资源**：`web/data/levels.json`、`web/data/collection.json` 里的关卡图案与图鉴，以及 `web/audio/` 下的音效与 BGM，均来自该作品。**仅用于技术研究与本地验证，不得商用、不得再分发。**
-- **本项目原创**：`web/game.js`、`web/index.html`、`web/style.css`、`web/data/mini-levels.json`（12 个手绘迷你关）。
+- **原作派生资源**：`web/data/levels.json`、`web/data/collection.json` 里的关卡图案与图鉴，`web/audio/` 下的音效与 BGM，以及 `assets/shot.png`（画面里渲染的正是原作关卡），均来自该作品。**仅用于技术研究与本地验证，不得商用、不得再分发。**
+- **本项目原创**：`web/game.js`、`web/index.html`、`web/style.css`、`web/data/mini-levels.json`（12 个手绘迷你关）、`assets/cover.jpg`。
 - **公开资料**：Mard 291 色号表是市面上公开的拼豆色号资料。
 
 要商用或整包再分发，得先把上面那批派生资源换掉：重绘关卡图、重做音效。

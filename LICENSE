@@ -5,13 +5,15 @@ Copyright (c) 2026 KBrown102
 ────────────────────────────────────────
 许可范围说明
 
-本许可只覆盖本仓库中**由本项目原创**的源代码与文档：
-web/game.js、web/index.html、web/style.css、web/data/mini-levels.json。
+本许可只覆盖本仓库中**由本项目原创**的源代码、文档与插图：
+web/game.js、web/index.html、web/style.css、web/data/mini-levels.json、
+assets/cover.jpg。
 
 以下内容来自第三方作品，**不在本许可范围内，不得商用、不得再分发**：
   · web/data/levels.json
   · web/data/collection.json
   · web/audio/
+  · assets/shot.png（画面中渲染的关卡图案来自原作）
 详见 README「版权与来源」。
 ────────────────────────────────────────
 
