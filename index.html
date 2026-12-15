@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+<title>豆豆下班了 · 拼豆收纳</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #f7ecdd; overflow: hidden; }
+  iframe { display: block; width: 100%; height: 100%; border: 0; }
+</style>
+</head>
+<body>
+<!-- Pages 根地址挂一层壳，把整屏交给 web/，这样 ?lv=34 之类的调试参数也能透传进去 -->
+<iframe id="game" src="./web/index.html" title="豆豆下班了" allow="autoplay; fullscreen"></iframe>
+<script>
+  var q = location.search || '';
+  if (q) document.getElementById('game').src = './web/index.html' + q;
+</script>
+</body>
+</html>

@@ -67,7 +67,7 @@ tools/
   build-assets.js         合成 web/data 下的运行数据
   serve.js                静态服务（8123）
   simcheck.js             机器玩家跑全部关卡，查死局
-.github/workflows/pages.yml   push 到 main 自动部署 web/ 到 Pages
+index.html             Pages 用的入口壳，整屏交给 web/
 预览/                 各个界面的验收截图
 豆豆下班_游戏与素材设计.md
 主题·题材·风格_定稿.md
