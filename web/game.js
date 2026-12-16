@@ -20,7 +20,6 @@
     suckInterval: 0.075,   // 小巴吸豆间隔（秒）
     perCarInFlight: 3,     // 每辆车同时在飞的豆子数
     flyDur: 0.46,          // 豆子飞行时长
-    shake: 7,              // 车开走震屏
     boardCell: 18,         // 单格最大尺寸
     carCap: 28,            // 一辆车最多接几个人（决定车队长度与节奏）
     carMin: 12,            // 少于这么多人的颜色先不发车，攒到下一层再一起走
@@ -29,7 +28,7 @@
 
   const W = 720, H = 1280;
   const canvas = document.getElementById('stage');
-  const ctx = canvas.getContext('2d');
+  let ctx = canvas.getContext('2d');
   const frame = document.getElementById('frame');
   const endCanvas = document.getElementById('endCanvas');
 
@@ -42,7 +41,7 @@
     byColor: {}, initByColor: {}, colorOrder: [],
     queue: [], lanes: [[], [], [], []], laneN: 4, slots: new Array(5).fill(null), slotN: 5,
     flyers: [], parts: [], floats: [], leaving: [],
-    suckTimer: {}, shakeT: 0, status: 'play', scroll: 0, bottleFlash: {},
+    suckTimer: {}, status: 'play', scroll: 0, bottleFlash: {},
     exposed: null, exposedDirty: true, lidT: -1, retries: 0,
   };
 
@@ -315,10 +314,12 @@
     shuffleLanes();
     S.slots = new Array(S.slotN).fill(null);
     S.flyers = []; S.parts = []; S.floats = []; S.leaving = [];
-    S.suckTimer = {}; S.shakeT = 0; S.bottleFlash = {}; S.scroll = 0;
+    S.suckTimer = {}; S.bottleFlash = {}; S.scroll = 0;
     S.exposed = null; S.exposedDirty = true; S.lidT = -1; S.retries = 0; S.adRevived = false;
     S.status = 'play';
-    S.shakeT = 0;
+    // 重开/切关时豆层必须重建（网格可能长得一样，但板上的豆已经全回来了）
+    beadLayer = null; beadKey = '';
+
 
     el('lvNum').textContent = levelIndex + 1;
     el('sceneTag').textContent = `${S.scene.name} · ${S.scene.hint}`;
@@ -377,7 +378,7 @@
     car.lane = lane;
     car.slot = free;
     car.anim = 0;
-    car.shake = 0;
+    
     S.slots[free] = car;
     S.suckTimer[free] = 0;
     sfx('click', 0.4);
@@ -473,6 +474,7 @@
     if (!cell) return;
     const [r, c] = cell;
     S.bead[r][c] = 1;
+    clearBeadAt(r, c);
     const from = cellCenter(r, c);
     S.flyers.push({
       slot: slotIndex, color: car.color,
@@ -483,13 +485,14 @@
       y1: target.y - 8,
       t: 0, cell: [r, c],
     });
-    car.shake = 1;
+    
   }
 
   function dropFlyersFor(slotIndex) {
     S.flyers = S.flyers.filter((f) => {
       if (f.slot !== slotIndex) return true;
       S.bead[f.cell[0]][f.cell[1]] = 0;
+      repaintBeadCell(f.cell[0], f.cell[1]);
       return false;
     });
   }
@@ -500,6 +503,7 @@
       // 车已经开走了：这颗豆算拆下来（板子照样空出来），别留成谁也拆不掉的鬼豆
       S.bead[f.cell[0]][f.cell[1]] = 2;
       S.cells[f.cell[0]][f.cell[1]] = 7000;
+      paintHoleAt(f.cell[0], f.cell[1]);
       S.exposedDirty = true;
       S.remain--;
       S.byColor[f.color] = Math.max(0, (S.byColor[f.color] || 0) - 1);
@@ -507,6 +511,7 @@
     }
     S.bead[f.cell[0]][f.cell[1]] = 2;
     S.cells[f.cell[0]][f.cell[1]] = 7000;
+    paintHoleAt(f.cell[0], f.cell[1]);
     S.exposedDirty = true;
     S.remain--;
     S.byColor[f.color] = Math.max(0, (S.byColor[f.color] || 0) - 1);
@@ -531,7 +536,6 @@
     car.tx = target.x;
     car.ty = target.y - 20;
     S.leaving.push(car);
-    S.shakeT = 0.32;
     sfx('car_away', 0.5);
     if (S.remain <= 0) win();
     else checkStuck();
@@ -546,8 +550,11 @@
   }
 
   // ---------------- 特效 ----------------
+  // 碎屑只是点缀，超过上限就不再生成——手机上几百个圆点会比整块板还贵
+  const PART_MAX = 90;
   function burst(x, y, color, n) {
-    for (let i = 0; i < n; i++) {
+    if (S.parts.length >= PART_MAX) return;
+    for (let i = 0; i < n && S.parts.length < PART_MAX; i++) {
       const a = Math.random() * Math.PI * 2, sp = 40 + Math.random() * 90;
       S.parts.push({ x, y, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp - 30, life: 0.5, max: 0.5, color, r: 2 + Math.random() * 2 });
     }
@@ -557,7 +564,6 @@
   // ---------------- 更新 ----------------
   function update(dt) {
     if (S.lidT >= 0) S.lidT = Math.min(3, S.lidT + dt);
-    if (S.shakeT > 0) S.shakeT = Math.max(0, S.shakeT - dt);
     for (const k of Object.keys(S.bottleFlash)) {
       S.bottleFlash[k] = Math.max(0, S.bottleFlash[k] - dt * 1.6);
       if (S.bottleFlash[k] === 0) delete S.bottleFlash[k];
@@ -603,7 +609,7 @@
 
     S.slots.forEach((car) => {
       if (!car) return;
-      car.shake = Math.max(0, (car.shake || 0) - dt * 6);
+      
       car.pop = Math.max(0, (car.pop || 0) - dt * 7);
       car.anim = Math.min(1, (car.anim || 0) + dt * 6);
     });
@@ -629,6 +635,114 @@
       f.life -= dt; f.y -= dt * 34;
       if (f.life <= 0) S.floats.splice(i, 1);
     }
+  }
+
+  // ---------------- 离屏层 ----------------
+  // 手机上最贵的是"每帧重画一遍"。背景、板子的亚克力/木框、上千颗豆，
+  // 这些东西在一局里几乎不变，全塞进离屏画布，每帧只贴一次图。
+  const LAYER_DPR = Math.min(2, (typeof devicePixelRatio === 'number' ? devicePixelRatio : 1) || 1);
+
+  function makeLayer(rect) {
+    const cv = document.createElement('canvas');
+    cv.width = Math.max(1, Math.ceil(rect.w * LAYER_DPR));
+    cv.height = Math.max(1, Math.ceil(rect.h * LAYER_DPR));
+    const c = cv.getContext('2d');
+    // 层内照旧用"画布逻辑坐标"作画，只把原点挪到 rect 左上角，省内存又不改调用方
+    c.setTransform(LAYER_DPR, 0, 0, LAYER_DPR, -rect.x * LAYER_DPR, -rect.y * LAYER_DPR);
+    return { cv, c, x: rect.x, y: rect.y, w: rect.w, h: rect.h };
+  }
+
+  function withCtx(c, fn) {
+    const old = ctx;
+    ctx = c;
+    try { fn(); } finally { ctx = old; }
+  }
+
+  function blit(layer) {
+    if (layer) ctx.drawImage(layer.cv, layer.x, layer.y, layer.w, layer.h);
+  }
+
+  // 背景：只在换关/换皮肤时重画
+  let sceneLayer = null, sceneKey = '';
+  function ensureSceneLayer() {
+    if (!S.scene) return null;
+    const key = S.scene.id + '|' + (SKIN && SKIN.key ? SKIN.key : '');
+    if (sceneLayer && sceneKey === key) return sceneLayer;
+    sceneLayer = makeLayer({ x: 0, y: 0, w: W, h: H });
+    withCtx(sceneLayer.c, () => drawScene());
+    sceneKey = key;
+    return sceneLayer;
+  }
+
+  // 板载体（相框 / 亚克力片 / 凸点板）：跟着板尺寸走，一关只画一次
+  let boardLayer = null, boardKey = '';
+  function boardLayerRect() {
+    const sz = L.boardSize, m = 90; // 外框 + 投影都落在这一圈里
+    return { x: L.boardLeft - m, y: L.boardTop - m, w: sz + m * 2, h: sz + m * 2 + 24 };
+  }
+  function ensureBoardLayer() {
+    if (!S.scene) return null;
+    const key = `${S.scene.id}|${L.boardSize}|${L.boardTop}|${L.boardLeft}`;
+    if (boardLayer && boardKey === key) return boardLayer;
+    const rect = boardLayerRect();
+    boardLayer = makeLayer(rect);
+    withCtx(boardLayer.c, () => drawBoardFrame());
+    boardKey = key;
+    return boardLayer;
+  }
+
+  // 豆层：一关画一次，之后拆一颗擦一格，不再每帧遍历整块板
+  let beadLayer = null, beadCtx = null, beadKey = '';
+  function beadLayerRect() {
+    const sz = L.boardSize, m = 8;
+    return { x: L.boardLeft - m, y: L.boardTop - m, w: sz + m * 2, h: sz + m * 2 };
+  }
+  function ensureBeadLayer() {
+    if (!S.scene) return null;
+    const key = `${S.scene.id}|${S.cs}|${S.bx}|${S.by}|${S.rows}x${S.cols}`;
+    if (beadLayer && beadKey === key) return beadLayer;
+    beadLayer = makeLayer(beadLayerRect());
+    beadCtx = beadLayer.c;
+    withCtx(beadCtx, () => {
+      for (let r = 0; r < S.rows; r++) {
+        for (let c = 0; c < S.cols; c++) {
+          const st = S.bead[r][c];
+          if (st === 0) paintBeadAt(r, c);
+          else if (st === 2) paintHoleAt(r, c);
+        }
+      }
+    });
+    beadKey = key;
+    return beadLayer;
+  }
+
+  // 一颗豆画进豆层
+  function paintBeadAt(r, c) {
+    if (!beadCtx) return;
+    const p = cellCenter(r, c);
+    withCtx(beadCtx, () => tile(p.x, p.y, S.cs + 0.4, PALETTE[S.cells[r][c]] || '#9AA0A6'));
+  }
+  // 拆走后留下的板孔（透明度固定，不再每帧跟着剩余量重算）
+  function paintHoleAt(r, c) {
+    if (!beadCtx) return;
+    const p = cellCenter(r, c);
+    beadCtx.beginPath();
+    beadCtx.arc(p.x, p.y, Math.max(1.4, S.cs * 0.15), 0, Math.PI * 2);
+    beadCtx.fillStyle = 'rgba(206,186,164,.12)';
+    beadCtx.fill();
+  }
+  // 豆离板（飞向车）时把这一格擦成空白；擦得比豆略大一点，免得留毛边
+  function clearBeadAt(r, c) {
+    if (!beadCtx) return;
+    const p = cellCenter(r, c);
+    const s = S.cs + 2;
+    beadCtx.clearRect(p.x - s / 2, p.y - s / 2, s, s);
+  }
+  // 按当前状态重画一格（豆被退回板上时用）
+  function repaintBeadCell(r, c) {
+    clearBeadAt(r, c);
+    if (S.bead[r][c] === 0) paintBeadAt(r, c);
+    else if (S.bead[r][c] === 2) paintHoleAt(r, c);
   }
 
   // ---------------- 基础绘制 ----------------
@@ -696,11 +810,10 @@
   // 通勤小巴（这一色豆豆的班车）
   function drawBus(x, y, w, h, car, small) {
     const color = PALETTE[car.color] || '#9AA0A6';
-    const pop = car.pop || 0, shake = car.shake || 0;
-    const sx = Math.sin(shake * 34) * 2.2 * shake;
+    const pop = car.pop || 0;
 
     ctx.save();
-    ctx.translate(x + w / 2 + sx, y + h / 2);
+    ctx.translate(x + w / 2, y + h / 2);
     const sc = 1 + pop * 0.06;
     ctx.scale(sc, sc);
     ctx.translate(-(x + w / 2), -(y + h / 2));
@@ -943,8 +1056,9 @@
     }
   }
 
-  function drawBoard() {
-    const x0 = L.boardLeft, y0 = L.boardTop, sz = L.boardSize, cs = S.cs;
+  // 板载体：相框 / 亚克力片 / 凸点板。画进离屏层，一关只走一次
+  function drawBoardFrame() {
+    const x0 = L.boardLeft, y0 = L.boardTop, sz = L.boardSize;
     const pad = 16;
 
     // 载体：相框 / 亚克力片 / 凸点板
@@ -1022,24 +1136,12 @@
       roundRect(x0 - pad, y0 - pad, sz + pad * 2, sz + pad * 2, 20);
       ctx.stroke();
     }
+  }
 
-    // 豆子：整格铺满、彼此相切
-    for (let r = 0; r < S.rows; r++) {
-      for (let c = 0; c < S.cols; c++) {
-        const st = S.bead[r][c];
-        const p = cellCenter(r, c);
-        if (st === 0) {
-          tile(p.x, p.y, cs + 0.4, PALETTE[S.cells[r][c]] || '#9AA0A6');
-        } else if (st === 2) {
-          // 拆走的格子留一个板孔：越接近收工越淡，别让空板变成一片波点
-          const fade = 0.05 + 0.09 * (S.remain / Math.max(1, S.total));
-          ctx.beginPath();
-          ctx.arc(p.x, p.y, Math.max(1.4, cs * 0.15), 0, Math.PI * 2);
-          ctx.fillStyle = `rgba(206,186,164,${fade})`;
-          ctx.fill();
-        }
-      }
-    }
+  // 每帧：贴载体 + 贴豆层，两次 drawImage 代替上千次路径填充
+  function drawBoard() {
+    blit(ensureBoardLayer());
+    blit(ensureBeadLayer());
   }
 
   // 收纳盒：透明亚克力分格盒 + 每色一小瓶（对照实物：一盒多排小分装瓶）
@@ -1420,12 +1522,7 @@
 
   function draw() {
     ctx.clearRect(0, 0, W, H);
-    ctx.save();
-    if (S.shakeT > 0) {
-      const a = S.shakeT / 0.32 * CFG.shake;
-      ctx.translate((Math.random() - 0.5) * a, (Math.random() - 0.5) * a);
-    }
-    drawScene();
+    blit(ensureSceneLayer());
     drawBoard();
     drawLeaving();
     drawBox();
@@ -1433,7 +1530,6 @@
     drawQueue();
     drawFlyers();
     drawFx();
-    ctx.restore();
   }
 
   // ---------------- HUD ----------------
@@ -2199,6 +2295,32 @@
     if (/[?&]dbg=1/.test(m)) {
       const a0 = levelArt(0), a1 = levelArt(20);
       toast(`A r${a0.rows} c${a0.cols} t${a0.total} | B r${a1.rows} c${a1.cols} t${a1.total}`, 60000);
+    }
+    if (/[?&]bench=1/.test(m)) {
+      // 调试用：连画 240 帧量单帧绘制耗时。先空跑一次把离屏层建起来，别把建层算进去
+      const N = 240;
+      draw();
+      const t0 = performance.now();
+      for (let i = 0; i < N; i++) draw();
+      const ms = (performance.now() - t0) / N;
+      // 顺便数一帧对 canvas 发了多少次调用：耗时会被浏览器/虚拟时钟影响，次数是死的
+      const proto = CanvasRenderingContext2D.prototype;
+      const names = ['beginPath', 'moveTo', 'lineTo', 'arc', 'arcTo', 'bezierCurveTo', 'fill', 'stroke',
+        'fillRect', 'strokeRect', 'clearRect', 'drawImage', 'createLinearGradient', 'createRadialGradient',
+        'save', 'restore', 'fillText', 'clip', 'translate', 'scale', 'rotate'];
+      const saved = {}, cnt = {};
+      let total = 0;
+      names.forEach((n) => { saved[n] = proto[n]; });
+      names.forEach((n) => { proto[n] = function (...a) { cnt[n] = (cnt[n] || 0) + 1; total++; return saved[n].apply(this, a); }; });
+      draw();
+      names.forEach((n) => { proto[n] = saved[n]; });
+      const top = Object.keys(cnt).sort((a, b) => cnt[b] - cnt[a]).slice(0, 5)
+        .map((k) => `${k} ${cnt[k]}`).join('  ');
+      const d = document.createElement('div');
+      d.style.cssText = 'position:fixed;inset:0;z-index:99999;display:flex;flex-direction:column;gap:18px;align-items:center;justify-content:center;background:#101418;color:#7dff9b;font:800 40px/1.5 monospace;text-align:center;white-space:pre;padding:24px';
+      d.textContent = `${ms.toFixed(2)} ms/frame\ncalls/frame: ${total}\n${top}`;
+      document.body.appendChild(d);
+      document.title = `BENCH ${ms.toFixed(2)}ms calls${total}`;
     }
     requestAnimationFrame(loop);
   }
