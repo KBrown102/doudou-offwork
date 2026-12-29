@@ -1,0 +1,22 @@
+# 素材生产与本地工具留在本机，不进仓库
+/art/
+/tools/
+/素材规范.md
+
+# 本地预览与启动脚本
+*.bat
+*.cmd
+*.log
+node_modules/
+
+# 系统与编辑器
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+__pycache__/
+*.pyc
+
+# 临时产物
+/shots/
+*.tmp
