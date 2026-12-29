@@ -35,6 +35,61 @@
   let PALETTE = {}, LEVELS = [], MARD291 = [], MARD_OF = {};
   let level = null, levelIndex = 0;
 
+  // ---------------- 道具素材 ----------------
+  // 小车是白色纸模型，按豆色染色后再画；瓶子和托盘直接贴图。
+  const IMG = {};
+  function loadImg(key, src) {
+    const im = new Image();
+    im.decoding = 'async';
+    im.src = src;
+    im.onload = () => { if (key === 'bus') tintCache.clear(); };
+    IMG[key] = im;
+  }
+  loadImg('bus', 'img/bus_white.png');
+  loadImg('bottle', 'img/bottle.png');
+  loadImg('tray', 'img/tray.png');
+
+  const tintCache = new Map();
+  function mixWhite(hex, t) {
+    const m = /^#?([0-9a-f]{6})$/i.exec(hex || '');
+    if (!m) return hex;
+    const n = parseInt(m[1], 16);
+    const r = (n >> 16) & 255, g = (n >> 8) & 255, b = n & 255;
+    const f = (v) => Math.round(v + (255 - v) * t);
+    return `rgb(${f(r)},${f(g)},${f(b)})`;
+  }
+  function luminance(hex) {
+    const m = /^#?([0-9a-f]{6})$/i.exec(hex || '');
+    if (!m) return 1;
+    const n = parseInt(m[1], 16);
+    return (0.2126 * ((n >> 16) & 255) + 0.7152 * ((n >> 8) & 255) + 0.0722 * (n & 255)) / 255;
+  }
+  function tintedBus(color) {
+    const im = IMG.bus;
+    if (!im || !im.complete || !im.naturalWidth) return null;
+    const key = color;
+    if (tintCache.has(key)) return tintCache.get(key);
+    // 太深的豆色乘上去会糊成一团黑，先把染色往白里提一档，车身轮廓才看得出来
+    const paint = luminance(color) < 0.3 ? mixWhite(color, 0.22) : color;
+    const c = document.createElement('canvas');
+    c.width = im.naturalWidth;
+    c.height = im.naturalHeight;
+    const g = c.getContext('2d');
+    g.drawImage(im, 0, 0);
+    g.globalCompositeOperation = 'multiply';
+    g.fillStyle = paint;
+    g.fillRect(0, 0, c.width, c.height);
+    g.globalCompositeOperation = 'destination-in';
+    g.drawImage(im, 0, 0);
+    g.globalCompositeOperation = 'source-over';
+    tintCache.set(key, c);
+    return c;
+  }
+  function ready(key) {
+    const im = IMG[key];
+    return !!(im && im.complete && im.naturalWidth);
+  }
+
   const S = {
     cells: [], bead: [], rows: 0, cols: 0, cs: 12, bx: 0, by: 0,
     remain: 0, total: 0,
@@ -819,21 +874,28 @@
     ctx.fillStyle = 'rgba(110,86,62,.15)';
     ctx.fill();
 
-    // 车身
-    ctx.fillStyle = color;
-    roundRect(x, y + h * 0.16, w, h * 0.76, w * 0.16);
-    ctx.fill();
-    // 车顶（深一档，像小巴的顶）
-    ctx.fillStyle = shade(color, -0.16);
-    roundRect(x + w * 0.10, y + h * 0.02, w * 0.80, h * 0.26, w * 0.12);
-    ctx.fill();
-    // 挡风玻璃
-    ctx.fillStyle = 'rgba(46,40,36,.20)';
-    roundRect(x + w * 0.17, y + h * 0.245, w * 0.66, h * 0.145, w * 0.05);
-    ctx.fill();
-    ctx.fillStyle = 'rgba(255,255,255,.40)';
-    roundRect(x + w * 0.20, y + h * 0.265, w * 0.26, h * 0.055, w * 0.03);
-    ctx.fill();
+    const sprite = tintedBus(color);
+    if (sprite) {
+      // 白色小巴贴图按豆色染色：车顶、车窗、车轮、后视镜都在图里
+      ctx.drawImage(sprite, x - w * 0.06, y - h * 0.02, w * 1.12, h * 1.06);
+    } else {
+      // 素材没加载出来时退回旧画法，别让场上空一块
+      ctx.fillStyle = color;
+      roundRect(x, y + h * 0.16, w, h * 0.76, w * 0.16);
+      ctx.fill();
+      ctx.fillStyle = shade(color, -0.16);
+      roundRect(x + w * 0.10, y + h * 0.02, w * 0.80, h * 0.26, w * 0.12);
+      ctx.fill();
+      ctx.fillStyle = 'rgba(46,40,36,.20)';
+      roundRect(x + w * 0.17, y + h * 0.245, w * 0.66, h * 0.145, w * 0.05);
+      ctx.fill();
+      ctx.fillStyle = 'rgba(255,255,255,.40)';
+      roundRect(x + w * 0.20, y + h * 0.265, w * 0.26, h * 0.055, w * 0.03);
+      ctx.fill();
+      ctx.fillStyle = 'rgba(66,56,48,.88)';
+      ctx.beginPath(); ctx.arc(x + w * 0.24, y + h * 0.935, h * 0.075, 0, Math.PI * 2); ctx.fill();
+      ctx.beginPath(); ctx.arc(x + w * 0.76, y + h * 0.935, h * 0.075, 0, Math.PI * 2); ctx.fill();
+    }
 
     // 车灯眼睛（小巴也是豆豆，有脸）
     const er = w * 0.082, ey = y + h * 0.525;
