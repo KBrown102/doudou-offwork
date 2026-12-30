@@ -24,6 +24,7 @@
     carCap: 28,            // 一辆车最多接几个人（决定车队长度与节奏）
     carMin: 12,            // 少于这么多人的颜色先不发车，攒到下一层再一起走
     queueVisible: 4,       // 队伍里能看到几辆（后面被"堵"住，看不到颜色）
+    finalBoost: 2,         // 车全上场后收尾的倍速：玩家没得点了，只剩看豆子归档
   };
 
   const W = 720, H = 1280;
@@ -374,6 +375,7 @@
     S.flyers = []; S.parts = []; S.floats = []; S.leaving = [];
     S.suckTimer = {}; S.bottleFlash = {}; S.scroll = 0;
     S.exposed = null; S.exposedDirty = true; S.lidT = -1; S.retries = 0; S.adRevived = false;
+    S.boostTold = false;
     S.status = 'play';
     // 重开/切关时豆层必须重建（网格可能长得一样，但板上的豆已经全回来了）
     beadLayer = null; beadKey = '';
@@ -620,12 +622,28 @@
   function floatText(x, y, text) { S.floats.push({ x, y, text, life: 0.9, max: 0.9 }); }
 
   // ---------------- 更新 ----------------
+  // 车队全部上场（车道空了、台上还有车）之后，玩家只剩看豆子归档的份，
+  // 这一段按倍速跑，收尾不干等。
+  function isAllCarsOnStage() {
+    return laneCount() === 0 && S.slots.some((c) => c);
+  }
+
   function update(dt) {
     if (S.lidT >= 0) S.lidT = Math.min(3, S.lidT + dt);
     for (const k of Object.keys(S.bottleFlash)) {
       S.bottleFlash[k] = Math.max(0, S.bottleFlash[k] - dt * 1.6);
       if (S.bottleFlash[k] === 0) delete S.bottleFlash[k];
     }
+
+    let boost = 1;
+    if (S.status === 'play' && isAllCarsOnStage()) {
+      boost = CFG.finalBoost;
+      if (!S.boostTold) {
+        S.boostTold = true;
+        toast(`车都上场了 · 收尾 ${CFG.finalBoost} 倍速`);
+      }
+    }
+    const dtB = dt * boost;
 
     if (S.status === 'play') {
       exposedCells(); // 顺带把"露在外面的颜色统计"刷一遍
@@ -645,7 +663,7 @@
         car.wait = !canReach && !flying;
         car.waitT = car.wait ? (car.waitT || 0) + dt : 0;
         if (car.wait) return;
-        S.suckTimer[i] = (S.suckTimer[i] || 0) + dt;
+        S.suckTimer[i] = (S.suckTimer[i] || 0) + dtB;
         while (S.suckTimer[i] >= CFG.suckInterval) {
           S.suckTimer[i] -= CFG.suckInterval;
           emitBead(i);
@@ -657,7 +675,7 @@
     // arrive 里会发车、会重建 S.flyers，边遍历边改会漏/重算
     const landed = [];
     for (const f of S.flyers) {
-      f.t += dt / CFG.flyDur;
+      f.t += dtB / CFG.flyDur;
       if (f.t >= 1) landed.push(f);
     }
     if (landed.length) {
@@ -674,7 +692,7 @@
 
     for (let i = S.leaving.length - 1; i >= 0; i--) {
       const car = S.leaving[i];
-      car.leaving += dt / 0.7;
+      car.leaving += dtB / 0.7;
       if (car.leaving >= 1) {
         S.leaving.splice(i, 1);
         S.bottleFlash[car.color] = 1;
