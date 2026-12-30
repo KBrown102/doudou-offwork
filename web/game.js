@@ -1697,8 +1697,12 @@
     el(id).classList.add('show');
     if (id === 'panelBook') buildBook();
     if (id === 'panelPalette') buildPalGrid();
+    if (id === 'panelEnd') el('endMask').classList.add('show');
   }
-  function hidePanel(id) { el(id).classList.remove('show'); }
+  function hidePanel(id) {
+    el(id).classList.remove('show');
+    if (id === 'panelEnd') el('endMask').classList.remove('show');
+  }
 
   let palGridBuilt = false;
   function buildPalGrid() {
