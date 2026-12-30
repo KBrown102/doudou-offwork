@@ -42,12 +42,20 @@
     const im = new Image();
     im.decoding = 'async';
     im.src = src;
-    im.onload = () => { if (key === 'bus') tintCache.clear(); };
+    im.onload = () => {
+      if (key === 'bus') tintCache.clear();
+      if (key.startsWith('bg_')) sceneKey = '';
+    };
     IMG[key] = im;
   }
   loadImg('bus', 'img/bus_white.png');
   loadImg('bottle', 'img/bottle.png');
   loadImg('tray', 'img/tray.png');
+  // 四套场景底图：桌面 / 冰箱门 / 墙面 / 木托
+  loadImg('bg_desk', 'img/bg_desk.jpg');
+  loadImg('bg_fridge', 'img/bg_fridge.jpg');
+  loadImg('bg_frame', 'img/bg_frame.jpg');
+  loadImg('bg_key', 'img/bg_key.jpg');
 
   const tintCache = new Map();
   function mixWhite(hex, t) {
@@ -156,12 +164,12 @@
     frame: { size: 524, name: '画框', hint: '挂在墙上' },
   };
   function pickScene(rows, cols, total) {
-    const cm = Math.max(rows, cols) * 0.5;
+    // 小件挂钥匙圈，中等件吸冰箱，大件摆桌上，最重的作品挂墙
+    const m = Math.max(rows, cols);
     let id = 'desk';
-    if (cm <= 8) id = 'keychain';
-    else if (cm <= 15) id = 'fridge';
-    else if (cm <= 27) id = 'desk';
-    else id = 'frame';
+    if (m <= 16) id = 'keychain';
+    else if (m <= 26) id = 'fridge';
+    else if (total > 1100) id = 'frame';
     return { id, ...SCENES[id] };
   }
 
@@ -1105,6 +1113,12 @@
   }
 
   function drawScene() {
+    // 底图：有素材就用素材铺满，没有就退回到程序画法
+    const bg = { fridge: 'bg_fridge', frame: 'bg_frame', keychain: 'bg_key' }[S.scene.id] || 'bg_desk';
+    if (ready(bg)) {
+      ctx.drawImage(IMG[bg], 0, 0, W, H);
+      return;
+    }
     switch (S.scene.id) {
       case 'fridge': drawSceneFridge(); break;
       case 'frame': drawSceneFrame(); break;
