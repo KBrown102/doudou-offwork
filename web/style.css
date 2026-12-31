@@ -115,7 +115,9 @@ canvas { touch-action: none; }
   background: #f8efe2; color: #6b5540; font-weight: 700; cursor: pointer; font-size: 13px;
 }
 .lv-grid div:hover { background: #f2e2cd; }
-.lv-grid div.locked { opacity: .45; }
+.lv-grid div.locked { opacity: .42; cursor: not-allowed; color: #a08a72; }
+.lv-grid div.locked:hover { background: #f8efe2; }
+.lv-grid div.locked::after { content: "锁"; display: block; font-size: 10px; font-weight: 600; margin-top: 2px; color: #bdac97; }
 
 /* 作品册：帧内逻辑宽度固定 720，所以这里直接用固定像素，宽屏也不会摊平 */
 .book-grid {

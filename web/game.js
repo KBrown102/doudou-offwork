@@ -1843,7 +1843,7 @@
       buildShop();
       showPanel('panelShop');
     } else if (act === 'restart') {
-      loadLevel(levelIndex);
+      restartByAd();
     } else if (act === 'next') {
       loadLevel(levelIndex + 1);
     } else if (act === 'levels') {
@@ -1905,9 +1905,15 @@
     el('lvTotal').textContent = LEVELS.length;
     grid.innerHTML = '';
     LEVELS.forEach((lv, i) => {
+      const open = isUnlocked(i);
       const d = document.createElement('div');
       d.textContent = i < S.miniCount ? lv.name.replace(/^(钥匙扣|冰箱贴)·/, '') : '第' + (i + 1) + '天';
-      d.onclick = () => { loadLevel(i); hidePanel('panelLevels'); };
+      if (open) {
+        d.onclick = () => { loadLevel(i); hidePanel('panelLevels'); };
+      } else {
+        d.className = 'locked';
+        d.onclick = () => toast('按天走，上一件过了这件才开');
+      }
       grid.appendChild(d);
     });
   }
@@ -2306,6 +2312,31 @@
     const i = patternLevel;
     if (i < 0) return;
     if (!isUnlocked(i)) { toast('先通关这件，图纸才给你带走'); return; }
+    Ads.show('pattern', (ok, why) => {
+      // 广告没拉起来就白给，别让按钮变成死键
+      if (!ok && (why === 'error' || why === 'load-fail')) {
+        toast('广告没拉到，这次白给');
+        downloadPattern(i);
+        return;
+      }
+      if (!ok) { toast('看完广告才给存图纸'); return; }
+      downloadPattern(i);
+    });
+  }
+
+  function restartByAd() {
+    Ads.show('restart', (ok, why) => {
+      if (!ok && (why === 'error' || why === 'load-fail')) {
+        toast('广告没拉到，这次免费重开');
+        loadLevel(levelIndex);
+        return;
+      }
+      if (!ok) { toast('取消了，接着拆'); return; }
+      loadLevel(levelIndex);
+    });
+  }
+
+  function downloadPattern(i) {
     const art = levelArt(i);
     const cell = Math.max(art.cols, art.rows) > 56 ? 16 : 24;
     const cv = document.createElement('canvas');
@@ -2361,6 +2392,7 @@
     adUnit: {
       revive: 'adunit-xxxxxxxxxxxx',
       slot: 'adunit-xxxxxxxxxxxx',
+      restart: 'adunit-xxxxxxxxxxxx',
       pattern: 'adunit-xxxxxxxxxxxx',
       refresh: 'adunit-xxxxxxxxxxxx',
       speed: 'adunit-xxxxxxxxxxxx',
