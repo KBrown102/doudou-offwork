@@ -211,8 +211,9 @@
   };
 
   function play(name, vol) {
-    if (!ctx || muted) return;
-    if (ctx.state === 'suspended') ctx.resume().catch(() => {});
+    // 音频还没在用户手势里解锁时完全不出声：既不建上下文也不唤醒，
+    // 否则每次音效都会往控制台刷一条 "AudioContext was not allowed to start"。
+    if (!ctx || muted || ctx.state !== 'running') return;
     const recipe = RECIPES[name] || RECIPES[ALIAS[name]] || RECIPES.click;
     const t = ctx.currentTime + 0.001;
     try {
@@ -378,35 +379,44 @@
     applyLayers();
   }
 
+  let armed = false;
+
+  function hasGesture() {
+    const ua = navigator.userActivation;
+    // 老浏览器没有 userActivation：退化成“调用过就算”，交给 resume 去失败
+    return ua ? ua.hasBeenActive : started;
+  }
+
+  function armUnlock() {
+    if (armed) return;
+    armed = true;
+    const onGesture = () => {
+      window.removeEventListener('pointerdown', onGesture, true);
+      window.removeEventListener('touchstart', onGesture, true);
+      window.removeEventListener('keydown', onGesture, true);
+      armed = false;
+      try { unlockNow(); } catch (e) { /* 忽略 */ }
+    };
+    window.addEventListener('pointerdown', onGesture, true);
+    window.addEventListener('touchstart', onGesture, true);
+    window.addEventListener('keydown', onGesture, true);
+  }
+
+  function unlockNow() {
+    const c = ensure();
+    started = true;
+    const begin = () => { try { if (!timer) startBgm(); } catch (e) { /* 忽略 */ } };
+    if (c.state === 'running') { begin(); return; }
+    // 只唤醒一次：被自动播放策略拦住就安静地不出声，不反复 resume 刷警告
+    c.resume().then(begin).catch(() => {});
+  }
+
   function start() {
     try {
-      if (started) { if (ctx && ctx.state === 'suspended') ctx.resume().catch(() => {}); return; }
-      ensure();
-      started = true;
-      if (ctx.state === 'suspended') ctx.resume().catch(() => {});
-      const go = () => {
-        try {
-          ensure();
-          if (ctx.state === 'suspended') ctx.resume().catch(() => {});
-          startBgm();
-        } catch (e) { /* 忽略 */ }
-      };
-      if (ctx.state === 'running') startBgm();
-      else {
-        const unlock = () => {
-          try {
-            if (ctx.state === 'running') startBgm();
-            else ctx.resume().then(startBgm).catch(() => {});
-          } catch (e) { /* 忽略 */ }
-          window.removeEventListener('pointerdown', unlock);
-          window.removeEventListener('touchstart', unlock);
-          window.removeEventListener('keydown', unlock);
-        };
-        window.addEventListener('pointerdown', unlock);
-        window.addEventListener('touchstart', unlock);
-        window.addEventListener('keydown', unlock);
-        go();
-      }
+      if (ctx && ctx.state === 'running') { started = true; if (!timer) startBgm(); return; }
+      // AudioContext 必须在用户手势里创建，页面一加载就建会触发自动播放警告
+      if (!hasGesture()) { armUnlock(); return; }
+      unlockNow();
     } catch (e) { /* 无音频设备时静默降级 */ }
   }
 

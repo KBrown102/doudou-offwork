@@ -37,7 +37,7 @@
   let level = null, levelIndex = 0;
 
   // ---------------- 道具素材 ----------------
-  // 小车是白色纸模型，按豆色染色后再画；瓶子和托盘直接贴图。
+  // 小车是白色纸模型，按豆色染色后再画；瓶子、托盘都是程序化绘制，不占贴图。
   const IMG = {};
   function loadImg(key, src) {
     const im = new Image();
@@ -50,8 +50,6 @@
     IMG[key] = im;
   }
   loadImg('bus', 'img/bus_white.png');
-  loadImg('bottle', 'img/bottle.png');
-  loadImg('tray', 'img/tray.png');
   // 四套场景底图：桌面 / 冰箱门 / 墙面 / 木托
   loadImg('bg_desk', 'img/bg_desk.jpg');
   loadImg('bg_fridge', 'img/bg_fridge.jpg');
@@ -216,6 +214,13 @@
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   }
   window.addEventListener('resize', fit);
+  if (window.visualViewport) window.visualViewport.addEventListener('resize', fit);
+  // 被嵌进 iframe 时，父页的弹层动画会让盒子的尺寸晚一步到位，补两次对齐
+  window.addEventListener('load', () => {
+    fit();
+    setTimeout(fit, 260);
+    setTimeout(fit, 900);
+  });
 
   // ---------------- 音效 ----------------
   // 全部由 sfx.js 用 Web Audio 实时合成，不加载任何音频文件
