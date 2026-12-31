@@ -376,6 +376,12 @@
     S.suckTimer = {}; S.bottleFlash = {}; S.scroll = 0;
     S.exposed = null; S.exposedDirty = true; S.lidT = -1; S.retries = 0; S.adRevived = false;
     S.boostTold = false;
+    // 最后一个站台是广告位：开局锁着，看完广告才放车
+    S.adSlot = S.slotN - 1;
+    S.adOpen = false;
+    S.needAbort = false;
+    S.idleT = 0;
+    S.idleWarned = false;
     S.status = 'play';
     // 重开/切关时豆层必须重建（网格可能长得一样，但板上的豆已经全回来了）
     beadLayer = null; beadKey = '';
@@ -432,8 +438,13 @@
     if (!line || !line.length) return;
     const car = line[0];
     if (!S.byColor[car.color]) { toast('这个颜色的豆豆都回家了'); return; }
-    const free = S.slots.findIndex((s) => s === null);
-    if (free < 0) { toast('站台占满了，等一辆车装完'); return; }
+    const free = S.slots.findIndex((s, i) => s === null && (i !== S.adSlot || S.adOpen));
+    if (free < 0) {
+      const onlyAd = S.slots[S.adSlot] === null && !S.adOpen
+        && S.slots.every((s, i) => s === null ? i === S.adSlot : true);
+      toast(onlyAd ? '最后一块站台看完广告才开' : '站台占满了，等一辆车装完');
+      return;
+    }
     line.shift();
     car.lane = lane;
     car.slot = free;
@@ -460,12 +471,27 @@
     updateHud();
   }
 
+  function unlockAdSlot() {
+    if (S.status !== 'play' || S.adOpen) return;
+    Ads.show('slot', (ok) => {
+      if (!ok) { toast('没看完，这块站台还锁着'); return; }
+      S.adOpen = true;
+      sfx('click', 0.5);
+      toast('站台开了，能停一辆车');
+      updateHud();
+    });
+  }
+
   canvas.addEventListener('pointerdown', (e) => {
     const rect = canvas.getBoundingClientRect();
     const x = (e.clientX - rect.left) / rect.width * W;
     const y = (e.clientY - rect.top) / rect.height * H;
     const si = slotAt(x, y);
-    if (si >= 0) { abortCar(si); return; }
+    if (si >= 0) {
+      if (si === S.adSlot && !S.adOpen) { unlockAdSlot(); return; }
+      abortCar(si);
+      return;
+    }
     const ci = carAt(x, y);
     if (ci >= 0) parkCar(ci);
   });
@@ -628,6 +654,22 @@
     return laneCount() === 0 && S.slots.some((c) => c);
   }
 
+  /** 台上每辆车要的颜色，板上一颗都露不出来：这几辆车全得退一辆才动得了 */
+  function slotsIdle() {
+    const byC = S.exposedByColor || {};
+    const cars = S.slots.filter((c) => c && c.need > 0);
+    return cars.length > 0 && cars.every((c) => !byC[c.color]);
+  }
+
+  /** 台上、车队里所有车要的颜色都露不出来：谁也接不了活，这局到头了 */
+  function noOneCanWork() {
+    const byC = S.exposedByColor || {};
+    const cars = [];
+    S.slots.forEach((c) => c && c.need > 0 && cars.push(c));
+    S.lanes.forEach((line) => (line || []).forEach((c) => cars.push(c)));
+    return cars.length > 0 && cars.every((c) => !byC[c.color]);
+  }
+
   function update(dt) {
     if (S.lidT >= 0) S.lidT = Math.min(3, S.lidT + dt);
     for (const k of Object.keys(S.bottleFlash)) {
@@ -647,6 +689,23 @@
 
     if (S.status === 'play') {
       exposedCells(); // 顺带把"露在外面的颜色统计"刷一遍
+
+      // 每 0.4 秒判一次活路：台上全在干等 → 提示退车；台上队里全在干等 → 认输
+      S.idleT += dt;
+      if (S.idleT >= 0.4) {
+        S.idleT = 0;
+        if (noOneCanWork()) {
+          lose(`这几辆车要的颜色都压在下面了，谁也接不了活。板上还剩 ${S.remain} 颗。`);
+          return;
+        }
+        S.needAbort = slotsIdle() && S.slots.every((s) => s !== null);
+        if (S.needAbort && !S.idleWarned) {
+          S.idleWarned = true;
+          toast('台上这几辆车都动不了 · 点一辆让它退下来');
+        }
+        if (!S.needAbort) S.idleWarned = false;
+      }
+
       rotateStuckHeads(dt);
       S.slots.forEach((car, i) => {
         if (!car) return;
@@ -1433,14 +1492,28 @@
       const x = L.slotLeft + i * (L.slotW + L.slotGap);
       const y = L.slotTop;
       const car = S.slots[i];
+      const locked = i === S.adSlot && !S.adOpen;
       ctx.save();
       ctx.setLineDash([7, 7]);
-      ctx.strokeStyle = car ? 'rgba(216,160,120,.0)' : 'rgba(176,150,124,.55)';
-      ctx.lineWidth = 2;
+      ctx.strokeStyle = car ? 'rgba(216,160,120,.0)' : locked ? 'rgba(196,150,96,.75)' : 'rgba(176,150,124,.55)';
+      ctx.lineWidth = locked ? 2.4 : 2;
       roundRect(x, y, L.slotW, L.slotH, 16);
+      if (locked) {
+        ctx.fillStyle = 'rgba(246,232,208,.72)';
+        ctx.fill();
+      }
       ctx.stroke();
       ctx.restore();
-      if (!car) {
+      if (locked) {
+        ctx.fillStyle = 'rgba(150,104,58,.92)';
+        ctx.font = '800 12px "PingFang SC", system-ui, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText('广告位', x + L.slotW / 2, y + L.slotH / 2 - 4);
+        ctx.font = '600 11px "PingFang SC", system-ui, sans-serif';
+        ctx.fillStyle = 'rgba(176,132,84,.95)';
+        ctx.fillText('▶ 看完可用', x + L.slotW / 2, y + L.slotH / 2 + 12);
+      } else if (!car) {
         ctx.fillStyle = 'rgba(160,134,110,.5)';
         ctx.font = '600 13px "PingFang SC", system-ui, sans-serif';
         ctx.textAlign = 'center';
@@ -1573,11 +1646,11 @@
       }
     }
 
-    ctx.fillStyle = 'rgba(146,118,92,.9)';
-    ctx.font = '600 12px "PingFang SC", system-ui, sans-serif';
+    ctx.fillStyle = S.needAbort ? 'rgba(186,96,48,.95)' : 'rgba(146,118,92,.9)';
+    ctx.font = S.needAbort ? '800 12px "PingFang SC", system-ui, sans-serif' : '600 12px "PingFang SC", system-ui, sans-serif';
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
-    ctx.fillText('车队 · 点最前面那辆，后面堵着', W / 2, cardTop + cardH + 14);
+    ctx.fillText(S.needAbort ? '台上都动不了 · 点一辆车让它退下来换辆能干的' : '车队 · 点最前面那辆，后面堵着', W / 2, cardTop + cardH + 14);
   }
   function drawFlyers() {
     for (const f of S.flyers) {
@@ -2103,12 +2176,32 @@
   /** 拼豆图纸：每格填色 + 格内标色表序号 + 5 格一挡的辅助线，和手工图纸一个读法 */
   function drawPatternCanvas(cv, art, opt) {
     const cell = opt.grid || 22;
-    const padL = 30, padT = 50, padR = 22;
+    const padL = 30, padT = 66, padR = 22;
     const w2 = art.cols * cell, h2 = art.rows * cell;
-    const legendRows = opt.legend ? Math.ceil(art.colors.length / 3) : 0;
-    const legendH = legendRows ? legendRows * 22 + 20 : 0;
-    const padB = 36 + legendH;
-    cv.width = padL + w2 + padR;
+
+    // 图例要先量字再排版：12 格的小图纸按固定三列切，色号和颗数会叠在一起
+    const meas = document.createElement('canvas').getContext('2d');
+    const F_LABEL = '600 11px "PingFang SC",system-ui,sans-serif';
+    const F_COUNT = '400 11px "PingFang SC",system-ui,sans-serif';
+    let labelW = 0, countW = 0, itemW = 0;
+    let legendCols = 1, legendRows = 0, legendW = 0;
+    if (opt.legend && art.colors.length) {
+      meas.font = F_LABEL;
+      art.colors.forEach((c, n) => {
+        labelW = Math.max(labelW, meas.measureText(`${n + 1}  Mard ${c.mard}`).width);
+      });
+      meas.font = F_COUNT;
+      const maxCount = art.colors.reduce((m, c) => Math.max(m, c.count), 0);
+      countW = meas.measureText(`${maxCount}颗`).width;
+      itemW = 20 + labelW + 14 + countW + 10;          // 色块 + 色号 + 间空 + 颗数
+      legendCols = clamp(Math.floor(w2 / itemW), 1, 3);
+      legendRows = Math.ceil(art.colors.length / legendCols);
+      legendW = legendCols * itemW;
+    }
+    const contentW = Math.max(w2, legendW);
+    const padB = legendRows ? legendRows * 20 + 44 : 36;
+
+    cv.width = padL + contentW + padR;
     cv.height = padT + h2 + padB;
     const g = cv.getContext('2d');
     if (!g) return;
@@ -2167,31 +2260,33 @@
     g.font = '400 10px "PingFang SC",system-ui,sans-serif';
     g.textAlign = 'center';
     g.textBaseline = 'middle';
-    for (let c = 0; c < art.cols; c += 5) g.fillText(String(c + 1), padL + c * cell + cell / 2, padT - 9);
+    for (let c = 0; c < art.cols; c += 5) g.fillText(String(c + 1), padL + c * cell + cell / 2, padT - 12);
     g.textAlign = 'right';
     for (let r = 0; r < art.rows; r += 5) g.fillText(String(r + 1), padL - 7, padT + r * cell + cell / 2);
     g.textAlign = 'left';
     g.fillStyle = '#c0aa92';
-    g.fillText('5格一挡 · 格内数字 = 下方色表序号', padL, padT + h2 + 16);
+    g.fillText('5格一挡 · 格内数字 = 下方色表序号', padL, padT + h2 + 18);
 
     if (opt.legend) {
-      const ly = padT + h2 + 34;
-      const colW = w2 / 3;
+      const ly = padT + h2 + 44;
       g.textBaseline = 'middle';
       art.colors.forEach((c, n) => {
-        const col = n % 3, row = Math.floor(n / 3);
-        const x = padL + col * colW, y = ly + row * 22;
+        const col = n % legendCols, row = Math.floor(n / legendCols);
+        const x = padL + col * itemW, y = ly + row * 20;
         g.fillStyle = c.hex;
         g.fillRect(x, y - 7, 14, 14);
         g.strokeStyle = 'rgba(120,96,74,.35)';
         g.lineWidth = 1;
         g.strokeRect(x + .5, y - 6.5, 13, 13);
         g.fillStyle = '#4a3a2c';
-        g.font = '600 11px "PingFang SC",system-ui,sans-serif';
+        g.font = F_LABEL;
+        g.textAlign = 'left';
         g.fillText(`${n + 1}  Mard ${c.mard}`, x + 20, y);
         g.fillStyle = '#8c7058';
-        g.font = '400 11px "PingFang SC",system-ui,sans-serif';
-        g.fillText(`${c.count}颗`, x + colW - 42, y);
+        g.font = F_COUNT;
+        g.textAlign = 'right';
+        g.fillText(`${c.count}颗`, x + itemW - 6, y);
+        g.textAlign = 'left';
       });
     }
   }
@@ -2260,6 +2355,7 @@
   const Ads = {
     adUnit: {
       revive: 'adunit-xxxxxxxxxxxx',
+      slot: 'adunit-xxxxxxxxxxxx',
       pattern: 'adunit-xxxxxxxxxxxx',
       refresh: 'adunit-xxxxxxxxxxxx',
       speed: 'adunit-xxxxxxxxxxxx',
