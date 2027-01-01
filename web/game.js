@@ -49,12 +49,12 @@
     };
     IMG[key] = im;
   }
-  loadImg('bus', 'img/bus_white.png');
+  loadImg('bus', 'img/bus_white.webp');
   // 四套场景底图：桌面 / 冰箱门 / 墙面 / 木托
-  loadImg('bg_desk', 'img/bg_desk.jpg');
-  loadImg('bg_fridge', 'img/bg_fridge.jpg');
-  loadImg('bg_frame', 'img/bg_frame.jpg');
-  loadImg('bg_key', 'img/bg_key.jpg');
+  loadImg('bg_desk', 'img/bg_desk.webp');
+  loadImg('bg_fridge', 'img/bg_fridge.webp');
+  loadImg('bg_frame', 'img/bg_frame.webp');
+  loadImg('bg_key', 'img/bg_key.webp');
 
   const tintCache = new Map();
   function mixWhite(hex, t) {
@@ -2386,7 +2386,8 @@
   // ---------------- 广告位（激励视频） ----------------
   /**
    * 上架后接微信流量主：wx.createRewardedVideoAd({ adUnitId })。
-   * 网页调试时直接放行（grant），方便验证奖励逻辑；上线只需要把 AD_UNIT 换成真 adUnitId。
+   * 网页里没有激励视频，改用 #adMock 占位层模拟一遍：3 秒倒计时走完才算看完，
+   * 中途点「跳过」不发奖励。上线只需要把 adUnit 换成真 adUnitId。
    */
   const Ads = {
     adUnit: {
@@ -2398,10 +2399,53 @@
       speed: 'adunit-xxxxxxxxxxxx',
       shop: 'adunit-xxxxxxxxxxxx',
     },
+    names: {
+      revive: '加两块站台',
+      slot: '解锁最后一块站台',
+      restart: '重开这一关',
+      pattern: '保存这张图纸',
+      refresh: '换一批班车',
+      speed: '手速升一级',
+      shop: '小店抽奖',
+    },
     videos: {},
+    mockTimer: 0,
     ready() { return typeof window !== 'undefined' && window.wx && window.wx.createRewardedVideoAd; },
+    showMock(scene, cb) {
+      const mask = el('adMock'), btn = el('adMockBtn'), skip = el('adMockSkip'), num = el('adMockNum');
+      let n = 3;
+      el('adMockName').textContent = this.names[scene] || '广告位';
+      num.textContent = n;
+      btn.disabled = true;
+      btn.textContent = '广告播放中…';
+      mask.classList.add('show');
+      clearInterval(this.mockTimer);
+      this.mockTimer = setInterval(() => {
+        n--;
+        num.textContent = n > 0 ? n : 0;
+        if (n <= 0) {
+          clearInterval(this.mockTimer);
+          btn.disabled = false;
+          btn.textContent = '关闭 · 领奖励';
+        }
+      }, 1000);
+      btn.onclick = () => {
+        if (n > 0) return;
+        mask.classList.remove('show');
+        btn.onclick = null;
+        skip.onclick = null;
+        cb(true, 'mock');
+      };
+      skip.onclick = () => {
+        clearInterval(this.mockTimer);
+        mask.classList.remove('show');
+        btn.onclick = null;
+        skip.onclick = null;
+        cb(false, 'closed');
+      };
+    },
     show(scene, cb) {
-      if (!this.ready()) { cb(true, 'no-ad'); return; }   // 开发者工具 / 网页：直接给奖励
+      if (!this.ready()) { this.showMock(scene, cb); return; }
       const id = this.adUnit[scene] || this.adUnit.revive;
       let ad = this.videos[id];
       if (!ad) {

@@ -7,6 +7,11 @@
 <link rel="icon" href="favicon.png" type="image/png" />
 <link rel="icon" href="favicon.ico" sizes="any" />
 <link rel="apple-touch-icon" href="favicon-180.png" />
+<link rel="preload" as="image" href="img/bg_key.webp" />
+<link rel="preload" as="image" href="img/bg_desk.webp" />
+<link rel="preload" as="image" href="img/bg_fridge.webp" />
+<link rel="preload" as="image" href="img/bg_frame.webp" />
+<link rel="preload" as="image" href="img/bus_white.webp" />
 <link rel="stylesheet" href="style.css" />
 </head>
 <body>
@@ -31,7 +36,7 @@
     <div id="toolbar">
       <button data-act="speedPanel" id="btnSpeed">↑ 手速 Lv0</button>
       <button data-act="refresh" class="ad">换班车</button>
-      <button data-act="restart">重来</button>
+      <button data-act="restart" class="ad">重来</button>
       <button data-act="levels">作品</button>
       <button data-act="book">作品册</button>
       <button data-act="shop">小店</button>
@@ -56,7 +61,7 @@
         <p id="patMeta"></p>
         <div class="pat-list" id="patList"></div>
         <div class="pat-btns">
-          <button data-act="savePattern">保存图纸</button>
+          <button data-act="savePattern" class="ad">保存图纸</button>
           <button data-act="patBom">备料清单</button>
         </div>
       </div>
@@ -114,6 +119,18 @@
           <button data-act="revive" id="btnRevive" class="ad">加两块站台</button>
         </div>
       </div>
+    </div>
+  </div>
+</div>
+<!-- 网页里没有微信激励视频：这个占位层模拟看一次广告，倒计时走完才发奖励 -->
+<div id="adMock">
+  <div class="ad-mock-box">
+    <span class="ad-mock-tag">广告</span>
+    <b id="adMockName">广告位</b>
+    <p>还剩 <i id="adMockNum">3</i> 秒</p>
+    <div class="ad-mock-btns">
+      <button id="adMockSkip">跳过 · 不发奖励</button>
+      <button id="adMockBtn" disabled>广告播放中…</button>
     </div>
   </div>
 </div>

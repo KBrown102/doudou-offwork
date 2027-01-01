@@ -230,15 +230,43 @@ canvas { touch-action: none; }
 #toolbar button.ad, .pat-btns button.ad, .spd-body button.ad, .shop-btn.ad, .end-btns button.ad {
   position: relative;
 }
-#toolbar button.ad::after, .spd-body button.ad::after, .shop-btn.ad::after {
-  content: '';
-  display: none;
+#toolbar button.ad::after, .pat-btns button.ad::after, .spd-body button.ad::after, .shop-btn.ad::after, .end-btns button.ad::after {
+  content: '广告';
+  display: block;
   position: absolute; top: -6px; right: -6px;
   padding: 1px 5px; border-radius: 8px;
   background: #ef8f3c; color: #fff;
   font-size: 9px; font-weight: 800; letter-spacing: .5px;
   box-shadow: 0 2px 6px rgba(200, 120, 40, .35);
 }
+
+/* 网页里没有微信激励视频，用占位弹层模拟一次广告：倒计时走完才发奖励 */
+#adMock {
+  position: fixed; inset: 0; z-index: 99;
+  display: none; align-items: center; justify-content: center;
+  background: rgba(24, 16, 10, .72);
+}
+#adMock.show { display: flex; }
+.ad-mock-box {
+  width: 78%; max-width: 320px; padding: 22px 18px 18px;
+  border-radius: 18px; background: #fffaf2; text-align: center;
+  box-shadow: 0 12px 40px rgba(0, 0, 0, .35);
+}
+.ad-mock-tag {
+  display: inline-block; padding: 2px 8px; border-radius: 8px;
+  background: #ef8f3c; color: #fff; font-size: 11px; font-weight: 700;
+}
+.ad-mock-box b { display: block; margin-top: 10px; font-size: 18px; color: #4a3423; }
+.ad-mock-box p { margin: 8px 0 16px; font-size: 13px; color: #8c7058; }
+.ad-mock-box i { font-style: normal; font-weight: 800; color: #e5762c; font-size: 16px; }
+.ad-mock-btns { display: flex; gap: 10px; }
+.ad-mock-btns button {
+  flex: 1; padding: 11px 0; border: 0; border-radius: 12px;
+  font-size: 13px; font-weight: 700; cursor: pointer;
+}
+#adMockSkip { background: #f0e4d2; color: #7a6653; }
+#adMockBtn { background: #ef8f3c; color: #fff; }
+#adMockBtn[disabled] { background: #e8d8c2; color: #a08a72; cursor: default; }
 
 /* 手速升级 */
 /* 这两个面板内容不多，别撑着整屏 */
