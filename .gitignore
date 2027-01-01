@@ -21,3 +21,6 @@ __pycache__/
 # 临时产物
 /shots/
 *.tmp
+
+# 部署打包产物（zip 里是 index.html + web/ 的副本）
+/deploy/
