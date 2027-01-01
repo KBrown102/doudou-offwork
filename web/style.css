@@ -336,3 +336,14 @@ canvas { touch-action: none; }
   .book-cell { height: 168px; }
   .book-cell .art { height: 118px; }
 }
+
+/* 首屏加载占位：数据拉完、进入第一关后淡出 */
+#splash {
+  position: fixed; inset: 0; z-index: 80;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px;
+  background: #f7ecdd; color: #6b5540;
+  transition: opacity .35s ease;
+}
+#splash b { font-size: 26px; letter-spacing: 2px; color: #4a3a2c; }
+#splash span { font-size: 13px; color: #9a8268; }
+#splash.hide { opacity: 0; pointer-events: none; }

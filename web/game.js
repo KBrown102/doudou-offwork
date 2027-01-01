@@ -2629,6 +2629,8 @@
         });
       }
     }
+    const sp = el('splash');
+    if (sp) { sp.classList.add('hide'); setTimeout(() => sp.remove(), 400); }
     requestAnimationFrame(loop);
   }
 
