@@ -2,7 +2,7 @@
 
 一件拼豆作品干完了一天的活。把每一颗小豆从板上拆下来，送回它自己颜色的收纳瓶里睡觉。
 
-**在线试玩** → https://kbrown102.github.io/doudou-offwork/
+**在线试玩** → https://doudou.wildcode.cn/
 
 ![豆豆下班了 · 风格概念图](assets/cover.jpg)
 
